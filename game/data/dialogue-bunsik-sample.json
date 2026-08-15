@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "stage": "bunsik",
+  "note": "선택지 오답은 반드시 '문법은 완벽한데 맥락이 틀린' 문장이어야 함. 틀린 한국어를 학습자에게 노출하지 않는 것이 이 데이터의 제1원칙.",
+  "nodes": [
+    {
+      "id": "greet_beast_01", "phase": "greet", "race": "beast", "level": 1,
+      "npc_line": "배고파! 밥! 밥 있어?",
+      "npc_line_tr": { "en": "Hungry! Food! You got food?", "fr": "Faim ! À manger ! T'as à manger ?" },
+      "choices": [
+        { "text": "어서 오세요! 뭐 드릴까요?", "correct": true },
+        { "text": "안녕히 가세요. 또 오세요.", "correct": false },
+        { "text": "화장실은 가게 밖에 있어요.", "correct": false }
+      ],
+      "hints": {
+        "1": "핵심 단어는 **배고파** 예요.",
+        "2": "'배고프다' — 형용사, 신체·상태 표현이에요.",
+        "3": { "en": "The customer is hungry and asking if you have food.", "fr": "Le client a faim et demande s'il y a à manger." }
+      },
+      "onCorrect": { "affinity": 1 },
+      "onWrong": { "affinity": -1, "retry": true, "npc_retry_line": "밥! 밥 달라고!" }
+    },
+    {
+      "id": "order_beast_tteokbokki_01", "phase": "order", "race": "beast", "level": 1,
+      "npc_line": "떡! 매운 떡! 두 개 줘!",
+      "npc_line_tr": { "en": "Rice cake! Spicy rice cake! Give me two!", "fr": "Gâteau de riz ! Épicé ! Donne-m'en deux !" },
+      "choices": [
+        { "text": "떡볶이 두 개요? 바로 만들어 드릴게요.", "correct": true },
+        { "text": "김밥 두 줄이요? 바로 만들어 드릴게요.", "correct": false },
+        { "text": "떡볶이 한 개요? 바로 만들어 드릴게요.", "correct": false }
+      ],
+      "hints": {
+        "1": "핵심 단어는 **매운 떡** 과 **두 개** 예요.",
+        "2": "'떡' — 명사, 음식 카테고리. 수량 표현도 함께 들어 있어요.",
+        "3": { "en": "Spicy rice cake, two portions → tteokbokki x2.", "fr": "Gâteau de riz épicé, deux portions → tteokbokki x2." }
+      },
+      "order": { "menu": "tteokbokki", "qty": 2, "takeout": false },
+      "onCorrect": { "tip": true },
+      "onWrong": { "tip": false, "retry": true, "npc_retry_line": "떡! 빨간 떡! 두 개!" }
+    },
+    {
+      "id": "greet_human_01", "phase": "greet", "race": "human", "level": 2,
+      "npc_line": "안녕하세요, 여기 처음인데요.",
+      "npc_line_tr": { "en": "Hello, it's my first time here.", "fr": "Bonjour, c'est ma première fois ici." },
+      "choices": [
+        { "text": "네, 어서 오세요. 메뉴판 여기 있습니다.", "correct": true },
+        { "text": "네, 또 오셨네요! 늘 드시던 걸로 드릴까요?", "correct": false },
+        { "text": "죄송합니다, 오늘은 예약 손님만 받아요.", "correct": false }
+      ],
+      "hints": {
+        "1": "핵심 단어는 **처음** 이에요.",
+        "2": "'처음' — 명사, 시간·순서 표현이에요.",
+        "3": { "en": "It's the customer's first visit, so don't treat them as a regular.", "fr": "C'est sa première visite, ne le traitez pas en habitué." }
+      },
+      "onCorrect": { "affinity": 1 },
+      "onWrong": { "affinity": -1, "retry": true, "npc_retry_line": "저 여기 와 본 적이 없어서요." }
+    },
+    {
+      "id": "order_human_tteokbokki_01", "phase": "order", "race": "human", "level": 2,
+      "npc_line": "떡볶이 2인분 포장해 주세요.",
+      "npc_line_tr": { "en": "Two portions of tteokbokki to go, please.", "fr": "Deux portions de tteokbokki à emporter, s'il vous plaît." },
+      "choices": [
+        { "text": "네, 포장해 드릴게요.", "correct": true },
+        { "text": "네, 여기서 드시고 가세요.", "correct": false },
+        { "text": "죄송해요, 떡볶이는 다 나갔어요.", "correct": false }
+      ],
+      "hints": {
+        "1": "핵심 단어는 **포장** 이에요.",
+        "2": "'포장' — 명사, 주문 방식 표현이에요.",
+        "3": { "en": "à emporter / takeout", "fr": "à emporter" }
+      },
+      "order": { "menu": "tteokbokki", "qty": 2, "takeout": true },
+      "onCorrect": { "tip": true },
+      "onWrong": { "tip": false, "retry": true, "npc_retry_line": "가지고 갈 거예요. 싸 주시겠어요?" }
+    },
+    {
+      "id": "order_human_ramyeon_01", "phase": "order", "race": "human", "level": 2,
+      "npc_line": "라면 하나 주세요. 계란도 넣어 주시고요.",
+      "npc_line_tr": { "en": "One ramyeon, please. And add an egg.", "fr": "Un ramyeon, s'il vous plaît. Avec un œuf." },
+      "choices": [
+        { "text": "네, 계란 넣은 라면 하나요.", "correct": true },
+        { "text": "네, 계란 빼고 라면 하나요.", "correct": false },
+        { "text": "네, 라면 두 개요.", "correct": false }
+      ],
+      "hints": {
+        "1": "핵심 단어는 **넣어** 예요.",
+        "2": "'넣다' — 동사, 추가·삽입을 뜻해요.",
+        "3": { "en": "to put in / to add — the customer wants the egg added, not removed.", "fr": "mettre / ajouter — le client veut l'œuf en plus." }
+      },
+      "order": { "menu": "ramyeon", "qty": 1, "takeout": false, "options": ["egg"] },
+      "onCorrect": { "tip": true },
+      "onWrong": { "tip": false, "retry": true, "npc_retry_line": "계란 추가요, 추가." }
+    },
+    {
+      "id": "greet_alien_01", "phase": "greet", "race": "alien", "level": 3,
+      "npc_line": "지구인 인사, 나 안다. 안녕... 하십니까?",
+      "npc_line_tr": { "en": "Earthling greeting, I know it. Hello... is it?", "fr": "Salutation terrienne, je la connais. Bonjour... c'est ça ?" },
+      "choices": [
+        { "text": "네, 안녕하세요. 편하게 앉으세요.", "correct": true },
+        { "text": "네, 계산 도와드릴까요?", "correct": false },
+        { "text": "죄송합니다, 오늘 영업 끝났습니다.", "correct": false }
+      ],
+      "hints": {
+        "1": "핵심 단어는 **인사** 예요.",
+        "2": "'인사' — 명사, 사람·소통 카테고리예요.",
+        "3": { "en": "The alien is attempting a greeting, not paying or leaving.", "fr": "L'alien essaie de saluer, il ne paie pas et ne part pas." }
+      },
+      "onCorrect": { "affinity": 1 },
+      "onWrong": { "affinity": -1, "retry": true, "npc_retry_line": "만남의 첫 소리. 그것을 나 지금 했다." }
+    },
+    {
+      "id": "order_alien_sundae_01", "phase": "order", "race": "alien", "level": 3,
+      "npc_line": "이 별의 검고 둥근 음식, 소문으로 들었다. 그것을 나에게.",
+      "npc_line_tr": { "en": "The black round food of this planet — I heard of it. Give it to me.", "fr": "La nourriture noire et ronde de cette planète, j'en ai entendu parler. Donnez-la-moi." },
+      "choices": [
+        { "text": "순대 말씀이시죠? 한 접시 준비해 드릴게요.", "correct": true },
+        { "text": "김밥 말씀이시죠? 한 줄 준비해 드릴게요.", "correct": false },
+        { "text": "저희 가게에는 검은 음식이 없습니다.", "correct": false }
+      ],
+      "hints": {
+        "1": "핵심 단어는 **검고 둥근 음식** 이에요.",
+        "2": "'검다' — 형용사(색), '둥글다' — 형용사(모양). 메뉴 5종 중 하나를 묘사하고 있어요.",
+        "3": { "en": "Black and round — that's sundae (Korean blood sausage).", "fr": "Noir et rond — c'est du sundae (boudin coréen)." }
+      },
+      "order": { "menu": "sundae", "qty": 1, "takeout": false },
+      "onCorrect": { "tip": true },
+      "onWrong": { "tip": false, "retry": true, "npc_retry_line": "고기 아니다. 곡물, 껍질 안에. 검다." }
+    },
+    {
+      "id": "order_alien_twigim_01", "phase": "order", "race": "alien", "level": 3,
+      "npc_line": "뜨거운 기름에서 태어난 것, 다섯 조각. 매운 것은 필요 없다.",
+      "npc_line_tr": { "en": "The thing born in hot oil, five pieces. No spicy needed.", "fr": "La chose née dans l'huile chaude, cinq morceaux. Pas besoin de piquant." },
+      "choices": [
+        { "text": "튀김 다섯 조각이요. 안 맵게 드릴게요.", "correct": true },
+        { "text": "튀김 다섯 조각이요. 맵게 해 드릴게요.", "correct": false },
+        { "text": "떡볶이 다섯 인분이요. 안 맵게 드릴게요.", "correct": false }
+      ],
+      "hints": {
+        "1": "핵심 단어는 **기름** 과 **필요 없다** 예요.",
+        "2": "'필요하다' — 동사. 앞에 '없다'가 붙어 부정이 됐어요.",
+        "3": { "en": "Fried in oil = twigim, five pieces, and NOT spicy.", "fr": "Frit dans l'huile = twigim, cinq morceaux, et PAS épicé." }
+      },
+      "order": { "menu": "twigim", "qty": 5, "takeout": false, "options": ["mild"] },
+      "onCorrect": { "tip": true },
+      "onWrong": { "tip": false, "retry": true, "npc_retry_line": "불 아니다. 액체. 끓는 액체 속에서 바삭해진 것." }
+    },
+    {
+      "id": "farewell_delighted", "phase": "farewell", "race": "any", "mood": "delighted",
+      "npc_line": "와, 진짜 맛있어요! 또 올게요.",
+      "npc_line_tr": { "en": "Wow, this is really delicious! I'll come again.", "fr": "Waouh, c'est vraiment délicieux ! Je reviendrai." },
+      "effect": { "affinity": 2, "regularChance": 0.5 }
+    },
+    {
+      "id": "farewell_neutral", "phase": "farewell", "race": "any", "mood": "neutral",
+      "npc_line": "음... 잘 먹었습니다.",
+      "npc_line_tr": { "en": "Hmm... thanks for the meal.", "fr": "Hmm... merci pour le repas." },
+      "effect": { "affinity": 0, "regularChance": 0.1 }
+    },
+    {
+      "id": "farewell_angry", "phase": "farewell", "race": "any", "mood": "angry",
+      "npc_line": "이건 좀 아닌 것 같아요.",
+      "npc_line_tr": { "en": "This really isn't it.", "fr": "Là, ça ne va vraiment pas." },
+      "effect": { "affinity": -2, "regularChance": 0.0 }
+    }
+  ]
+}

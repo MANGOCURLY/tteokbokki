@@ -1,0 +1,447 @@
+{
+ "version": 3,
+ "changelog": "v3: 접객 어휘 25개 추가로 단어 풀 175개. 커버리지 기준 재산정(손님 70명 → 175/175). 그 외 v2와 동일",
+ "stage": "bunsik",
+ "stageNameKo": "분식집",
+ "currency": "won",
+ "settlementCoefficient": {
+  "value": 0.25,
+  "note": "기존 앱 points와 지갑을 통합하므로 인플레 차단용. 시뮬 결과 계수 1.0이면 손님1명=퀴즈5문항의 5.0배, 0.25면 1.2배로 맞음",
+  "applyTo": "최종 획득액 전체 (본 수익 + 팁)"
+ },
+ "payoutTable": [
+  {
+   "wrongTier": 0,
+   "rate": 1.0,
+   "label": "100% 완성",
+   "npcMood": "delighted"
+  },
+  {
+   "wrongTier": 1,
+   "rate": 0.8,
+   "label": "80% 완성",
+   "npcMood": "satisfied"
+  },
+  {
+   "wrongTier": 2,
+   "rate": 0.6,
+   "label": "60% 완성",
+   "npcMood": "neutral"
+  },
+  {
+   "wrongTier": 3,
+   "rate": 0.0,
+   "label": "실패 (무료 제공)",
+   "npcMood": "disappointed",
+   "recovery": "review"
+  },
+  {
+   "wrongTier": 4,
+   "rate": -0.2,
+   "label": "폐기 (재료비 손실)",
+   "npcMood": "angry",
+   "recovery": "review"
+  },
+  {
+   "wrongTier": 5,
+   "rate": -0.2,
+   "label": "폐기 (재료비 손실)",
+   "npcMood": "angry",
+   "recovery": "review"
+  }
+ ],
+ "retry": {
+  "perCustomer": 2,
+  "wrongWeightIfRecovered": 0.5,
+  "note": "오답 즉시 정답 0.8초 노출 후 같은 문항 재출제(보기 순서만 섞음). 회복하면 오답 0.5로 계산. wrongTier = floor(합계)"
+ },
+ "reviewMinigame": {
+  "trigger": "wrongTier >= 3",
+  "content": "이번 손님에게서 틀린 단어들을 한 번 더 출제 (보기 순서 변경, 힌트 없음)",
+  "onSuccess": {
+   "tier3": 0.6,
+   "tier4plus": 0.0
+  },
+  "onFailOrSkip": "정산표 원래 값 그대로 적용",
+  "skippable": true,
+  "srsEffect": "이 미니게임의 결과는 SRS에 반영하지 않음 (직전에 정답을 본 상태이므로)",
+  "note": "Strange Horticulture의 Rising Dread 퍼즐 구조. 시뮬 결과 초급자(정답률40%)의 0원 체감률 37%→17%로 감소"
+ },
+ "hints": {
+  "applyTo": "finalRate",
+  "mode": "subtract",
+  "floorAtZero": true,
+  "levels": [
+   {
+    "step": 1,
+    "cost": 0.0,
+    "content": "핵심 단어 1개를 굵게 표시"
+   },
+   {
+    "step": 2,
+    "cost": 0.1,
+    "content": "핵심 단어의 품사 + 카테고리"
+   },
+   {
+    "step": 3,
+    "cost": 0.3,
+    "content": "문장 전체 번역 (fr/en)"
+   }
+  ],
+  "freeUsesPerCustomer": 1,
+  "sequential": true,
+  "note": "현금 차감이 아니라 이번 주문 판매가에서만 차감. 잔고가 음수로 가지 않음. Good Pizza Great Pizza의 '되묻기 = 만족도 감소'와 같은 구조"
+ },
+ "perfectBonus": {
+  "condition": "wrongTier==0 && hintStep<=1 && retryUsed==0",
+  "tipMultiplier": 2.0,
+  "note": "Recettear의 Pin Bonus. 시간 압박 없이 숙련자 천장을 만드는 장치"
+ },
+ "menus": [
+  {
+   "id": "tteokbokki",
+   "ko": "떡볶이",
+   "en": "Tteokbokki",
+   "fr": "Tteokbokki",
+   "price": 3000,
+   "spawnRate": 0.3,
+   "levelMix": [
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   "ingredients": [
+    "떡",
+    "어묵",
+    "고추장",
+    "설탕",
+    "대파"
+   ],
+   "attributes": {
+    "spicy": true,
+    "soup": false,
+    "portionUnit": "인분"
+   },
+   "sprite": "menu_tteokbokki"
+  },
+  {
+   "id": "gimbap",
+   "ko": "김밥",
+   "en": "Gimbap",
+   "fr": "Gimbap",
+   "price": 2000,
+   "spawnRate": 0.2,
+   "levelMix": [
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "ingredients": [
+    "김",
+    "밥",
+    "단무지",
+    "당근",
+    "계란"
+   ],
+   "attributes": {
+    "spicy": false,
+    "soup": false,
+    "portionUnit": "줄"
+   },
+   "sprite": "menu_gimbap"
+  },
+  {
+   "id": "ramyeon",
+   "ko": "라면",
+   "en": "Ramyeon",
+   "fr": "Ramyeon",
+   "price": 3000,
+   "spawnRate": 0.2,
+   "levelMix": [
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "ingredients": [
+    "면",
+    "스프",
+    "계란",
+    "파",
+    "물"
+   ],
+   "attributes": {
+    "spicy": true,
+    "soup": true,
+    "portionUnit": "개"
+   },
+   "sprite": "menu_ramyeon"
+  },
+  {
+   "id": "twigim",
+   "ko": "튀김",
+   "en": "Fritters",
+   "fr": "Beignets",
+   "price": 2000,
+   "spawnRate": 0.15,
+   "levelMix": [
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "ingredients": [
+    "오징어",
+    "고구마",
+    "튀김가루",
+    "기름",
+    "소금"
+   ],
+   "attributes": {
+    "spicy": false,
+    "soup": false,
+    "portionUnit": "조각"
+   },
+   "sprite": "menu_twigim"
+  },
+  {
+   "id": "sundae",
+   "ko": "순대",
+   "en": "Sundae",
+   "fr": "Boudin coréen",
+   "price": 3000,
+   "spawnRate": 0.15,
+   "levelMix": [
+    2,
+    2,
+    3,
+    3,
+    3
+   ],
+   "ingredients": [
+    "당면",
+    "선지",
+    "찹쌀",
+    "소금",
+    "깻잎"
+   ],
+   "attributes": {
+    "spicy": false,
+    "soup": false,
+    "portionUnit": "접시"
+   },
+   "sprite": "menu_sundae"
+  }
+ ],
+ "orderAttributes": {
+  "note": "VA-11 HALL-A 방식. 손님 주문을 속성 벡터로 표현하고 응답은 속성별로 분기시킨다. 노드 수의 조합 폭발을 막는 핵심 구조",
+  "schema": {
+   "menu": "메뉴 id 5종 중 1",
+   "qty": "1~5",
+   "takeout": "true | false",
+   "spicy": "null | 'mild' | 'hot'",
+   "extra": "[] | ['egg'] | ['cheese'] | ...  (Phase 3부터)"
+  },
+  "responseBranches": [
+   "allCorrect        — 전부 맞음",
+   "menuWrong         — 메뉴를 잘못 알아들음",
+   "qtyWrong          — 메뉴는 맞고 수량이 틀림",
+   "modifierWrong     — 메뉴·수량 맞고 포장/매운맛이 틀림"
+  ],
+  "note2": "선택지 3개는 이 분기 중 3개를 뽑아 만든다. 문장은 메뉴별 템플릿에서 생성"
+ },
+ "races": [
+  {
+   "id": "beast",
+   "ko": "짐승",
+   "levelRange": [
+    1,
+    1
+   ],
+   "tipMult": 1.0,
+   "quizDirection": "ko2mean",
+   "speech": "짧은 반말, 단어 위주, 조사 생략, 의성어",
+   "orderComplexity": [
+    "menu"
+   ]
+  },
+  {
+   "id": "human",
+   "ko": "사람",
+   "levelRange": [
+    1,
+    2
+   ],
+   "tipMult": 1.2,
+   "quizDirection": "ko2mean",
+   "speech": "표준 존댓말, 일상 회화, 완결 문장",
+   "orderComplexity": [
+    "menu",
+    "qty",
+    "takeout"
+   ]
+  },
+  {
+   "id": "alien",
+   "ko": "외계인",
+   "levelRange": [
+    2,
+    3
+   ],
+   "tipMult": 2.0,
+   "quizDirection": "mean2ko",
+   "speech": "어순 비틀림, 직접 명사 대신 묘사, 관용표현",
+   "orderComplexity": [
+    "menu",
+    "qty",
+    "takeout",
+    "spicy"
+   ]
+  }
+ ],
+ "customerKinds": [
+  {
+   "id": "normal",
+   "ko": "일반",
+   "wordSource": "unseenFirst",
+   "payMult": 1.0,
+   "unlock": "기본",
+   "weight": 0.6
+  },
+  {
+   "id": "regular",
+   "ko": "단골",
+   "wordSource": "srsDue",
+   "payMult": 1.3,
+   "unlock": "해당 종족 호감도 10",
+   "weight": 0.25
+  },
+  {
+   "id": "leech",
+   "ko": "까다로운 손님",
+   "wordSource": "recentWrong",
+   "payMult": 2.0,
+   "unlock": "오답 단어가 3개 이상 쌓였을 때",
+   "weight": 0.15,
+   "note": "WaniKani의 최대 약점(leech 미탐지)을 정면으로 푸는 장치. 내가 틀린 단어만 들고 온다"
+  }
+ ],
+ "tips": {
+  "orderUnderstoodBase": 200,
+  "note": "③주문 이해 정답 시에만 지급. race.tipMult × customerKind.payMult 적용"
+ },
+ "zenMode": {
+  "default": false,
+  "effects": [
+   "손실 구간(-20%) 제거 — 최소 0원",
+   "재도전권 무제한",
+   "복습 미니게임 자동 통과 처리 안 함(학습은 유지)"
+  ],
+  "note": "Cook Serve Delicious에서 캠페인 플레이어의 14%가 Zen 모드를 선택했다. 접근성 기능이기도 함"
+ },
+ "balanceSimulation": {
+  "date": "2026-08-15",
+  "method": "몬테카를로 4만 회 × 정답률 구간별",
+  "results": {
+   "levelExposure": {
+    "L1": "37.0%",
+    "L2": "40.0%",
+    "L3": "23.0%",
+    "beforeRebalance": "42.6/41.6/15.8"
+   },
+   "avgWonPerCustomer_coef1": {
+    "p50": 1953,
+    "p70": 2494,
+    "p85": 2763
+   },
+   "avgWonPerCustomer_coef025": {
+    "p50": 492,
+    "p70": 624,
+    "p85": 693
+   },
+   "vsQuiz5Questions_coef025": {
+    "p50": "1.0배",
+    "p70": "1.2배",
+    "p85": "1.4배"
+   },
+   "zeroPayoutRate_withReviewMinigame": {
+    "p40": "17%",
+    "p50": "8%",
+    "p70": "1%"
+   },
+   "zeroPayoutRate_without": {
+    "p40": "37%",
+    "p50": "20%",
+    "p70": "3%"
+   },
+   "wordCoverage_unseenFirst": {
+    "40명": "96.5% (100%달성률 4%)",
+    "50명": "99.7% (85%)",
+    "60명": "100% (99%)",
+    "70명": "100% (100%)",
+    "이론하한": "43명 (레벨3 50개 ÷ 5×23%)"
+   },
+   "wordCoverage_random": {
+    "40명": "71%",
+    "80명": "87%",
+    "150명": "96%",
+    "note": "core 150 기준 구 수치"
+   },
+   "wordPool": {
+    "core": 150,
+    "service": 25,
+    "total": 175,
+    "byLevel": {
+     "1": 70,
+     "2": 55,
+     "3": 50
+    }
+   }
+  }
+ },
+ "employees": [
+  {
+   "id": "cashier",
+   "ko": "계산원",
+   "price": 2000,
+   "effect": "⑤정산 확인 클릭 자동"
+  },
+  {
+   "id": "hall",
+   "ko": "홀 직원",
+   "price": 3800,
+   "effect": "①입장·⑥퇴장 대사 자동 스킵"
+  },
+  {
+   "id": "interpreter",
+   "ko": "통역사",
+   "price": 7500,
+   "effect": "무료 힌트 +1 (1→2회)"
+  },
+  {
+   "id": "kitchen",
+   "ko": "주방 보조",
+   "price": 12500,
+   "effect": "④제작 진입 애니메이션 제거"
+  },
+  {
+   "id": "manager",
+   "ko": "매니저",
+   "price": 20000,
+   "effect": "재도전권 2→3"
+  },
+  {
+   "id": "promoter",
+   "ko": "홍보 직원",
+   "price": 30000,
+   "effect": "손님 등장 간격 단축"
+  }
+ ],
+ "employeeNote": "정산계수 0.25에 맞춰 원안(8000~120000)의 1/4로 재산정. 누적 해금 시점은 동일하게 유지됨 (정답률 70% 기준 3/9/21/41/74/122명)"
+}
